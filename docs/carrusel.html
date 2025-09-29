@@ -1,1 +1,79 @@
-# carrusel1.github.io
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel de Imágenes</title>
+    <style>
+        /* Contenedor del carrusel */
+        .carrusel {
+            position: relative;
+            width: 80%;
+            max-width: 600px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* Estilos para las imágenes */
+        .carrusel-imagenes {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carrusel-imagen {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Botones de navegación */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="carrusel">
+    <div class="carrusel-imagenes">
+        <img class="carrusel-imagen" src="https://via.placeholder.com/600x300/FF5733/fff?text=Imagen+1" alt="Imagen 1">
+        <img class="carrusel-imagen" src="https://via.placeholder.com/600x300/33FF57/fff?text=Imagen+2" alt="Imagen 2">
+        <img class="carrusel-imagen" src="https://via.placeholder.com/600x300/5733FF/fff?text=Imagen+3" alt="Imagen 3">
+        <img class="carrusel-imagen" src="https://via.placeholder.com/600x300/FF33A1/fff?text=Imagen+4" alt="Imagen 4">
+        <img class="carrusel-imagen" src="https://via.placeholder.com/600x300/33A1FF/fff?text=Imagen+5" alt="Imagen 5">
+    </div>
+
+    <!-- Botones de navegación -->
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+</div>
+
+<script>
+    let slideIndex = 0;
+
+    function moveSlide(direction) {
+        const images = document.querySelectorAll(".carrusel-imagen");
+        const totalImages = images.length;
+
+        slideIndex = (slideIndex + direction + totalImages) % totalImages;
+        document.querySelector(".carrusel-imagenes").style.transform = "translateX(" + (-slideIndex * 100) + "%)";
+    }
+</script>
+
+</body>
+</html>
